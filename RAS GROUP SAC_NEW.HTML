@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAS GROUP SAC - Construcción y Servicios</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .hero-bg {
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.8), rgba(30, 41, 59, 0.8)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect fill="%23f59e0b" width="1200" height="800"/><polygon fill="%23d97706" points="0,800 400,600 800,700 1200,500 1200,800"/><polygon fill="%23b45309" points="0,800 300,650 600,750 900,550 1200,650 1200,800"/></svg>');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .service-card {
+            transition: all 0.3s ease;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .animate-fade-in {
+            animation: fadeIn 1s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .construction-icon {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg fixed w-full z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="flex items-center space-x-3">
+                        <svg class="w-12 h-12 text-amber-600" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zM4 12c0-.61.08-1.21.21-1.78L9.99 16v1c0 1.1.9 2 2 2v1.93C7.06 20.44 4 16.63 4 12zm14.89 2.41c-.26-.81-1-1.41-1.89-1.41h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41C17.92 5.77 20 8.65 20 12c0 .83-.13 1.64-.37 2.41z"/>
+                        </svg>
+                        <div class="text-2xl font-bold text-amber-600">RAS GROUP S.A.C</div>
+                    </div>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#inicio" class="nav-link text-gray-700 hover:text-amber-600 px-3 py-2 text-sm font-medium transition-colors" data-es="Inicio" data-en="Home">Inicio</a>
+                        <a href="#servicios" class="nav-link text-gray-700 hover:text-amber-600 px-3 py-2 text-sm font-medium transition-colors" data-es="Servicios" data-en="Services">Servicios</a>
+                        <a href="#proyectos" class="nav-link text-gray-700 hover:text-amber-600 px-3 py-2 text-sm font-medium transition-colors" data-es="Proyectos" data-en="Projects">Proyectos</a>
+                        <a href="#nosotros" class="nav-link text-gray-700 hover:text-amber-600 px-3 py-2 text-sm font-medium transition-colors" data-es="Nosotros" data-en="About">Nosotros</a>
+                        <a href="#contacto" class="nav-link bg-amber-600 text-white px-4 py-2 rounded-lg hover:bg-amber-700 transition-colors" data-es="Contacto" data-en="Contact">Contacto</a>
+                        <div class="flex items-center space-x-2 ml-4">
+                            <button id="lang-es" class="lang-btn px-2 py-1 text-sm font-medium text-amber-600 border border-amber-600 rounded hover:bg-amber-600 hover:text-white transition-colors">ES</button>
+                            <button id="lang-en" class="lang-btn px-2 py-1 text-sm font-medium text-gray-400 border border-gray-300 rounded hover:bg-gray-100 transition-colors">EN</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-gray-700 hover:text-amber-600">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white border-t">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="#inicio" class="nav-link block px-3 py-2 text-gray-700 hover:text-amber-600" data-es="Inicio" data-en="Home">Inicio</a>
+                <a href="#servicios" class="nav-link block px-3 py-2 text-gray-700 hover:text-amber-600" data-es="Servicios" data-en="Services">Servicios</a>
+                <a href="#proyectos" class="nav-link block px-3 py-2 text-gray-700 hover:text-amber-600" data-es="Proyectos" data-en="Projects">Proyectos</a>
+                <a href="#nosotros" class="nav-link block px-3 py-2 text-gray-700 hover:text-amber-600" data-es="Nosotros" data-en="About">Nosotros</a>
+                <a href="#contacto" class="nav-link block px-3 py-2 text-gray-700 hover:text-amber-600" data-es="Contacto" data-en="Contact">Contacto</a>
+                <div class="flex justify-center space-x-2 mt-4 pb-2">
+                    <button id="mobile-lang-es" class="lang-btn px-3 py-1 text-sm font-medium text-amber-600 border border-amber-600 rounded hover:bg-amber-600 hover:text-white transition-colors">ES</button>
+                    <button id="mobile-lang-en" class="lang-btn px-3 py-1 text-sm font-medium text-gray-400 border border-gray-300 rounded hover:bg-gray-100 transition-colors">EN</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero-bg min-h-screen flex items-center justify-center text-white">
+        <div class="max-w-4xl mx-auto text-center px-4 animate-fade-in">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6">
+                <span class="translatable" data-es="Construimos" data-en="We Build">Construimos</span> <span class="text-amber-400 translatable" data-es="Tus Sueños" data-en="Your Dreams">Tus Sueños</span>
+            </h1>
+            <p class="text-xl md:text-2xl mb-8 text-gray-200 translatable" data-es="Más de 8 años de experiencia en construcción, remodelación, transformación digital y análisis de datos" data-en="Over 8 years of experience in construction, remodeling, digital transformation and data analysis">
+                Más de 8 años de experiencia en construcción, remodelación, transformación digital y análisis de datos
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button onclick="scrollToSection('contacto')" class="translatable bg-amber-600 hover:bg-amber-700 text-white px-8 py-4 rounded-lg text-lg font-semibold transition-all transform hover:scale-105" data-es="Solicitar Cotización" data-en="Request Quote">
+                    Solicitar Cotización
+                </button>
+                <button onclick="scrollToSection('proyectos')" class="translatable border-2 border-white text-white hover:bg-white hover:text-gray-900 px-8 py-4 rounded-lg text-lg font-semibold transition-all" data-es="Ver Proyectos" data-en="View Projects">
+                    Ver Proyectos
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="servicios" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4 translatable" data-es="Nuestros Servicios" data-en="Our Services">Nuestros Servicios</h2>
+                <p class="text-xl text-gray-600 translatable" data-es="Soluciones integrales para todos tus proyectos de construcción" data-en="Comprehensive solutions for all your construction projects">Soluciones integrales para todos tus proyectos de construcción</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="service-card bg-white p-8 rounded-xl shadow-lg border border-gray-100">
+                    <div class="text-4xl mb-4">🏠</div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4 translatable" data-es="Construcción Residencial" data-en="Residential Construction">Construcción Residencial</h3>
+                    <p class="text-gray-600 mb-6 translatable" data-es="Casas, departamentos y desarrollos habitacionales con los más altos estándares de calidad." data-en="Houses, apartments and residential developments with the highest quality standards.">Casas, departamentos y desarrollos habitacionales con los más altos estándares de calidad.</p>
+                    <ul class="text-sm text-gray-500 space-y-2">
+                        <li class="translatable" data-es="• Diseño arquitectónico" data-en="• Architectural design">• Diseño arquitectónico</li>
+                        <li class="translatable" data-es="• Construcción desde cimientos" data-en="• Construction from foundations">• Construcción desde cimientos</li>
+                        <li class="translatable" data-es="• Acabados de lujo" data-en="• Luxury finishes">• Acabados de lujo</li>
+                    </ul>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="service-card bg-white p-8 rounded-xl shadow-lg border border-gray-100">
+                    <div class="text-4xl mb-4">🏢</div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4 translatable" data-es="Construcción Comercial" data-en="Commercial Construction">Construcción Comercial</h3>
+                    <p class="text-gray-600 mb-6 translatable" data-es="Oficinas, locales comerciales y naves industriales adaptadas a tus necesidades." data-en="Offices, commercial premises and industrial warehouses adapted to your needs.">Oficinas, locales comerciales y naves industriales adaptadas a tus necesidades.</p>
+                    <ul class="text-sm text-gray-500 space-y-2">
+                        <li class="translatable" data-es="• Espacios comerciales" data-en="• Commercial spaces">• Espacios comerciales</li>
+                        <li class="translatable" data-es="• Naves industriales" data-en="• Industrial warehouses">• Naves industriales</li>
+                        <li class="translatable" data-es="• Oficinas corporativas" data-en="• Corporate offices">• Oficinas corporativas</li>
+                    </ul>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="service-card bg-white p-8 rounded-xl shadow-lg border border-gray-100">
+                    <div class="text-4xl mb-4">🔨</div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4 translatable" data-es="Remodelaciones" data-en="Remodeling">Remodelaciones</h3>
+                    <p class="text-gray-600 mb-6 translatable" data-es="Renovamos y modernizamos tus espacios existentes con diseños innovadores." data-en="We renovate and modernize your existing spaces with innovative designs.">Renovamos y modernizamos tus espacios existentes con diseños innovadores.</p>
+                    <ul class="text-sm text-gray-500 space-y-2">
+                        <li class="translatable" data-es="• Remodelación integral" data-en="• Complete remodeling">• Remodelación integral</li>
+                        <li class="translatable" data-es="• Cocinas y baños" data-en="• Kitchens and bathrooms">• Cocinas y baños</li>
+                        <li class="translatable" data-es="• Ampliaciones" data-en="• Extensions">• Ampliaciones</li>
+                    </ul>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="service-card bg-white p-8 rounded-xl shadow-lg border border-gray-100">
+                    <div class="text-4xl mb-4">⚡</div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4 translatable" data-es="Instalaciones Eléctricas" data-en="Electrical Installations">Instalaciones Eléctricas</h3>
+                    <p class="text-gray-600 mb-6 translatable" data-es="Sistemas eléctricos seguros y eficientes para todo tipo de construcciones." data-en="Safe and efficient electrical systems for all types of constructions.">Sistemas eléctricos seguros y eficientes para todo tipo de construcciones.</p>
+                    <ul class="text-sm text-gray-500 space-y-2">
+                        <li class="translatable" data-es="• Instalaciones nuevas" data-en="• New installations">• Instalaciones nuevas</li>
+                        <li class="translatable" data-es="• Mantenimiento" data-en="• Maintenance">• Mantenimiento</li>
+                        <li class="translatable" data-es="• Sistemas inteligentes" data-en="• Smart systems">• Sistemas inteligentes</li>
+                    </ul>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="service-card bg-white p-8 rounded-xl shadow-lg border border-gray-100">
+                    <div class="text-4xl mb-4">🚿</div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4 translatable" data-es="Plomería" data-en="Plumbing">Plomería</h3>
+                    <p class="text-gray-600 mb-6 translatable" data-es="Instalaciones hidráulicas y sanitarias con materiales de primera calidad." data-en="Hydraulic and sanitary installations with first quality materials.">Instalaciones hidráulicas y sanitarias con materiales de primera calidad.</p>
+                    <ul class="text-sm text-gray-500 space-y-2">
+                        <li class="translatable" data-es="• Instalaciones hidráulicas" data-en="• Hydraulic installations">• Instalaciones hidráulicas</li>
+                        <li class="translatable" data-es="• Reparaciones" data-en="• Repairs">• Reparaciones</li>
+                        <li class="translatable" data-es="• Sistemas de drenaje" data-en="• Drainage systems">• Sistemas de drenaje</li>
+                    </ul>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="service-card bg-white p-8 rounded-xl shadow-lg border border-gray-100">
+                    <div class="text-4xl mb-4">🎨</div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4 translatable" data-es="Acabados" data-en="Finishes">Acabados</h3>
+                    <p class="text-gray-600 mb-6 translatable" data-es="Pintura, pisos, azulejos y todos los detalles que hacen la diferencia." data-en="Paint, floors, tiles and all the details that make the difference.">Pintura, pisos, azulejos y todos los detalles que hacen la diferencia.</p>
+                    <ul class="text-sm text-gray-500 space-y-2">
+                        <li class="translatable" data-es="• Pintura interior/exterior" data-en="• Interior/exterior painting">• Pintura interior/exterior</li>
+                        <li class="translatable" data-es="• Instalación de pisos" data-en="• Floor installation">• Instalación de pisos</li>
+                        <li class="translatable" data-es="• Azulejos y cerámicos" data-en="• Tiles and ceramics">• Azulejos y cerámicos</li>
+                    </ul>
+                </div>
+
+                <!-- Service 7 -->
+                <div class="service-card bg-white p-8 rounded-xl shadow-lg border border-gray-100">
+                    <div class="text-4xl mb-4">📊</div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4 translatable" data-es="Análisis de Datos" data-en="Data Analysis">Análisis de Datos</h3>
+                    <p class="text-gray-600 mb-6 translatable" data-es="Transformamos tus datos en información valiosa para la toma de decisiones estratégicas." data-en="We transform your data into valuable information for strategic decision making.">Transformamos tus datos en información valiosa para la toma de decisiones estratégicas.</p>
+                    <ul class="text-sm text-gray-500 space-y-2">
+                        <li class="translatable" data-es="• Dashboards interactivos" data-en="• Interactive dashboards">• Dashboards interactivos</li>
+                        <li class="translatable" data-es="• Reportes automatizados" data-en="• Automated reports">• Reportes automatizados</li>
+                        <li class="translatable" data-es="• Análisis predictivo" data-en="• Predictive analysis">• Análisis predictivo</li>
+                    </ul>
+                </div>
+
+                <!-- Service 8 -->
+                <div class="service-card bg-white p-8 rounded-xl shadow-lg border border-gray-100">
+                    <div class="text-4xl mb-4">🚀</div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4 translatable" data-es="Transformación Digital" data-en="Digital Transformation">Transformación Digital</h3>
+                    <p class="text-gray-600 mb-6 translatable" data-es="Modernizamos tus procesos empresariales con tecnología de vanguardia." data-en="We modernize your business processes with cutting-edge technology.">Modernizamos tus procesos empresariales con tecnología de vanguardia.</p>
+                    <ul class="text-sm text-gray-500 space-y-2">
+                        <li class="translatable" data-es="• Automatización de procesos" data-en="• Process automation">• Automatización de procesos</li>
+                        <li class="translatable" data-es="• Sistemas digitales" data-en="• Digital systems">• Sistemas digitales</li>
+                        <li class="translatable" data-es="• Consultoría tecnológica" data-en="• Technology consulting">• Consultoría tecnológica</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="proyectos" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4 translatable" data-es="Proyectos Destacados" data-en="Featured Projects">Proyectos Destacados</h2>
+                <p class="text-xl text-gray-600 translatable" data-es="Algunos de nuestros trabajos más recientes" data-en="Some of our most recent work">Algunos de nuestros trabajos más recientes</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="h-48 bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center">
+                        <div class="text-white text-center">
+                            <div class="text-6xl mb-2">🏡</div>
+		   <!-- Project 1 --><h2 class="text-xl font-bold text-gray-900 mb-4 translatable" data-es="Casa Residencial" data-en="Residential House">Casa Residencial</h2>
+                       <!-- CHANGE     <p class="text-lg font-semibold">Casa Residencial</p> -->   
+                        </div>
+                    </div>
+                    <div class="p-6">
+		  <!-- Project 1 --><h2 class="text-xl font-bold text-gray-900 mb-4 translatable" data-es="Residencia Familiar" data-en="Family Residence">Residencia Familiar</h2>
+                       <!-- CHANGE     <h3 class="text-xl font-bold text-gray-900 mb-2">Residencia Familiar</h3> -->   
+            <!-- Project 1 --><h2 class="text-gray-600 mb-4 translatable" data-es="Casa de 250m² con diseño moderno y acabados de lujo en zona residencial" data-en="250m² house with modern design and luxury finishes in a residential area">Casa de 250m² con diseño moderno y acabados de lujo en zona residencial</h2>
+                       <!-- CHANGE     <p class="text-gray-600 mb-4">Casa de 250m² con diseño moderno y acabados de lujo en zona residencial.</p> -->   
+					    <div class="flex justify-between items-center">
+		 <!--Project 1 --><span class="text-sm text-gray-500 translatable" data-es="Completado en 2024" data-en="Completed in 2024">Completado en 2024</h2>
+                       <!-- CHANGE      <span class="text-sm text-gray-500">Completado en 2024</span> -->   
+ <!--Project 1 --><span class="bg-green-100 text-green-800 px-3 translatable" data-es="Finalizado" data-en="Finalized">Finalizado</h2>
+                       <!-- CHANGE       <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm">Finalizado</span> -->   
+                          </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="h-48 bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center">
+                        <div class="text-white text-center">
+                            <div class="text-6xl mb-2">🏢</div>
+                            <p class="text-lg font-semibold">Oficinas Corporativas</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Centro de Negocios</h3>
+                        <p class="text-gray-600 mb-4">Edificio de oficinas de 5 pisos con espacios modernos y tecnología avanzada.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">Completado en 2023</span>
+                            <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm">Finalizado</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="h-48 bg-gradient-to-br from-green-400 to-green-600 flex items-center justify-center">
+                        <div class="text-white text-center">
+                            <div class="text-6xl mb-2">🏭</div>
+                            <p class="text-lg font-semibold">Nave Industrial</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Complejo Industrial</h3>
+                        <p class="text-gray-600 mb-4">Nave industrial de 1,500m² con sistemas especializados para manufactura.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">En progreso</span>
+                            <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm">En construcción</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="h-48 bg-gradient-to-br from-purple-400 to-purple-600 flex items-center justify-center">
+                        <div class="text-white text-center">
+                            <div class="text-6xl mb-2">📊</div>
+                            <p class="text-lg font-semibold">Dashboard Empresarial</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Sistema de Análisis de Datos</h3>
+                        <p class="text-gray-600 mb-4">Plataforma de inteligencia de negocios con dashboards interactivos y reportes automatizados.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">Completado en 2024</span>
+                            <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm">Finalizado</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 5 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="h-48 bg-gradient-to-br from-indigo-400 to-indigo-600 flex items-center justify-center">
+                        <div class="text-white text-center">
+                            <div class="text-6xl mb-2">🚀</div>
+                            <p class="text-lg font-semibold">Automatización Digital</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Transformación Digital Corporativa</h3>
+                        <p class="text-gray-600 mb-4">Modernización completa de procesos empresariales con automatización y sistemas digitales integrados.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">Completado en 2023</span>
+                            <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm">Finalizado</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 6 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="h-48 bg-gradient-to-br from-blue-600 to-blue-800 flex items-center justify-center relative">
+                        <div class="text-white text-center">
+                            <!-- Soccer Ball -->
+                            <div class="mb-3">
+                                <svg width="80" height="80" viewBox="0 0 100 100" class="mx-auto">
+                                    <!-- Ball base -->
+                                    <circle cx="50" cy="50" r="45" fill="white" stroke="#333" stroke-width="2"/>
+                                    
+                                    <!-- Pentagon in center -->
+                                    <polygon points="50,25 62,35 57,50 43,50 38,35" fill="#333"/>
+                                    
+                                    <!-- Hexagons around pentagon -->
+                                    <polygon points="50,25 38,35 30,25 35,15 50,15" fill="white" stroke="#333" stroke-width="1"/>
+                                    <polygon points="50,25 62,35 70,25 65,15 50,15" fill="white" stroke="#333" stroke-width="1"/>
+                                    <polygon points="38,35 30,45 35,60 43,50" fill="white" stroke="#333" stroke-width="1"/>
+                                    <polygon points="62,35 70,45 65,60 57,50" fill="white" stroke="#333" stroke-width="1"/>
+                                    <polygon points="43,50 35,60 40,75 50,75 57,50" fill="white" stroke="#333" stroke-width="1"/>
+                                    
+                                    <!-- Additional hexagon segments -->
+                                    <polygon points="30,25 20,35 25,50 30,45" fill="white" stroke="#333" stroke-width="1"/>
+                                    <polygon points="70,25 80,35 75,50 70,45" fill="white" stroke="#333" stroke-width="1"/>
+                                    <polygon points="25,50 30,65 40,75 35,60" fill="white" stroke="#333" stroke-width="1"/>
+                                    <polygon points="75,50 70,65 60,75 65,60" fill="white" stroke="#333" stroke-width="1"/>
+                                </svg>
+                            </div>
+                            <p class="text-lg font-semibold">Club Deportivo</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Mantenimiento de Paneles eléctricos</h3>
+                        <p class="text-gray-600 mb-4">Mantenimiento especializado de paneles eléctricos en las instalaciones deportivas del club ALIANZA LIMA.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">En progreso</span>
+                            <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm"">En construcción</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="nosotros" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-4xl font-bold text-gray-900 mb-6 translatable" data-es="¿Por qué elegir RAS GROUP SAC?" data-en="Why choose RAS GROUP SAC?">¿Por qué elegir RAS GROUP SAC?</h2>
+                    <p class="text-lg text-gray-600 mb-8 translatable" data-es="Somos una empresa líder en construcción con más de 8 años de experiencia, comprometidos con la calidad, puntualidad y satisfacción de nuestros clientes." data-en="We are a leading construction company with over 8 years of experience, committed to quality, punctuality and customer satisfaction.">
+                        Somos una empresa líder en construcción con más de 8 años de experiencia, 
+                        comprometidos con la calidad, puntualidad y satisfacción de nuestros clientes.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 w-12 h-12 bg-amber-100 rounded-lg flex items-center justify-center">
+                                <span class="text-2xl">✅</span>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="text-2xl font-bold text-gray-900 mb-6 translatable" data-es="Calidad Garantizada" data-en="Quality Guaranteed">
+								Calidad Garantizada
+								</h3>
+
+           <!--CHANGE   <h3 class="text-lg font-semibold text-gray-900">Calidad Garantizada</h3>  -->    
+               <!--CHANGE                   <p class="text-gray-600">Utilizamos materiales de primera calidad y técnicas constructivas avanzadas.</p>  -->  
+
+								<p class="text-gray-600 font-bold text-gray-600 mb-6 translatable" data-es="Utilizamos materiales de primera calidad y técnicas constructivas avanzadas." data-en="We use top quality materials and advanced construction techniques.">
+								Utilizamos materiales de primera calidad y técnicas constructivas avanzadas.
+								</p>
+								
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 w-12 h-12 bg-amber-100 rounded-lg flex items-center justify-center">
+                                <span class="text-2xl">⏰</span>
+                            </div>
+                            <div class="ml-4">
+                       <!---           <h3 class="text-lg font-semibold text-gray-900">Entrega Puntual</h3>  -->
+								<h3 class="text-2xl font-bold text-gray-900 mb-6 translatable" data-es="Entrega Puntual" data-en="On-Time Delivery">
+								Entrega Puntual
+							</h3>
+                        <!---          <p class="text-gray-600">Cumplimos con los tiempos establecidos sin comprometer la calidad.</p>----->
+						<p class="text-gray-600 font-bold text-gray-600 mb-6 translatable" data-es="Cumplimos con los tiempos establecidos sin comprometer la calidad." data-en="We meet established deadlines without compromising quality.">
+								Cumplimos con los tiempos establecidos sin comprometer la calidad.
+								</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 w-12 h-12 bg-amber-100 rounded-lg flex items-center justify-center">
+                                <span class="text-2xl">👥</span>
+                            </div>
+                            <div class="ml-4">
+                          <!---           <h3 class="text-lg font-semibold text-gray-900">Equipo Profesional</h3>  -->
+							<h3 class="text-2xl font-bold text-gray-900 mb-6 translatable" data-es="Equipo Profesional" data-en="Professional Team">
+							Equipo Profesional  </h3>
+                             <!---          <p class="text-gray-600">Contamos con arquitectos, ingenieros y maestros especializados.</p> -->
+
+							<p class="text-gray-600 font-bold text-gray-600 mb-6 translatable" data-es="Contamos con arquitectos, ingenieros y maestros especializados." data-en="We have specialized architects, engineers and teachers.">
+								Contamos con arquitectos, ingenieros y maestros especializados.
+								</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-gradient-to-br from-amber-400 to-amber-600 rounded-2xl p-8 text-white">
+                    <div class="text-center">
+                        <div class="text-8xl mb-4">🏗️</div>
+                        <h3 class="text-2xl font-bold mb-6">Nuestros Números</h3>
+                        
+                        <div class="grid grid-cols-2 gap-6">
+                            <div>
+                                <div class="text-3xl font-bold">100+</div>
+                                <div class="text-amber-100">Proyectos Completados</div>
+                            </div>
+                            <div>
+                                <div class="text-3xl font-bold">8+</div>
+                                <div class="text-amber-100">Años de Experiencia</div>
+                            </div>
+                            <div>
+                                <div class="text-3xl font-bold">30+</div>
+                                <div class="text-amber-100">Profesionales</div>
+                            </div>
+                            <div>
+                                <div class="text-3xl font-bold">100%</div>
+                                <div class="text-amber-100">Clientes Satisfechos</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<!-- Contact Section -->
+    <section id="contacto" class="py-20 bg-gray-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4 translatable" data-es="Contáctanos" data-en="Contact Us">Contáctanos</h2>
+                <p class="text-xl text-gray-300 translatable" data-es="¿Listo para comenzar tu proyecto? Solicita tu cotización gratuita" data-en="Ready to start your project? Request your free quote">¿Listo para comenzar tu proyecto? Solicita tu cotización gratuita</p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Contact Info -->
+                <div>
+                    <h3 class="text-2xl font-bold mb-8">Información de Contacto</h3>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-amber-600 rounded-lg flex items-center justify-center mr-4">
+                                <span class="text-xl">📍</span>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">Dirección</h4>
+                                <p class="text-gray-300">AV. ANGAMOS ESTE N° 2408, URB. LA CALERA - SUQUILLO - LIMA</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-amber-600 rounded-lg flex items-center justify-center mr-4">
+                                <span class="text-xl">📞</span>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">Teléfono</h4>
+                                <p class="text-gray-300">+(51) 993451404</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-amber-600 rounded-lg flex items-center justify-center mr-4">
+                                <span class="text-xl">✉️</span>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">Email</h4>
+                                <p class="text-gray-300">ronald.apestegui@rasgroupsac.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-amber-600 rounded-lg flex items-center justify-center mr-4">
+                                <span class="text-xl">🕒</span>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">Horarios</h4>
+                                <p class="text-gray-300">Lun - Vie: 8:00 AM - 6:00 PM<br>Sáb: 9:00 AM - 2:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Contact Form -->
+                <div class="bg-gray-800 p-8 rounded-xl">
+                    <h3 class="text-2xl font-bold mb-6">Solicita tu Cotización</h3>
+                    <p class="text-amber-200 text-sm mb-6 bg-amber-900/20 p-3 rounded-lg">
+                        📋 Formulario de Demostración - Los datos no se envían realmente
+                    </p>
+                    
+                    <form id="contact-form" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Nombre</label>
+                                <input type="text" class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent" placeholder="Tu nombre completo">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Teléfono</label>
+                                <input type="tel" class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent" placeholder="Tu número de teléfono">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Email</label>
+                            <input type="email" class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent" placeholder="TU@email.com">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Tipo de Proyecto</label>
+                            <select class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent">
+                                <option>Selecciona un tipo de proyecto</option>
+                                <option>Construcción Residencial</option>
+                                <option>Construcción Comercial</option>
+                                <option>Remodelación</option>
+                                <option>Instalaciones Eléctricas</option>
+                                <option>Plomería</option>
+                                <option>Acabados</option>
+                                <option>Análisis de Datos</option>
+                                <option>Transformación Digital</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Descripción del Proyecto</label>
+                            <textarea rows="4" class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent" placeholder="Cuéntanos sobre tu proyecto..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-amber-600 hover:bg-amber-700 text-white px-6 py-3 rounded-lg font-semibold transition-colors">
+                            Solicitar Cotización Gratuita
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <svg class="w-10 h-10 text-amber-400" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zM4 12c0-.61.08-1.21.21-1.78L9.99 16v1c0 1.1.9 2 2 2v1.93C7.06 20.44 4 16.63 4 12zm14.89 2.41c-.26-.81-1-1.41-1.89-1.41h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41C17.92 5.77 20 8.65 20 12c0 .83-.13 1.64-.37 2.41z"/>
+                        </svg>
+                        <div class="text-2xl font-bold text-amber-400">RAS GROUP S.A.C</div>
+                    </div>
+                    <p class="text-gray-300">
+                        Tu socio confiable en construcción y servicios de tranformacion digital y analisis de datos.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Servicios</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li>Construcción Residencial</li>
+                        <li>Construcción Comercial</li>
+                        <li>Remodelaciones</li>
+                        <li>Instalaciones</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Empresa</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li>Nosotros</li>
+                        <li>Proyectos</li>
+                        <li>Testimonios</li>
+                        <li>Carreras</li>
+						<li>Transformación Digital</li>
+						<li>Analisis de Datos</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contacto</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li>📞 +(51) 993451404</li>
+                        <li>✉️ ronald.apestegui@rasgroupsac.com</li>
+                        <li>📍 AV. ANGAMOS ESTE N° 2408, URB. LA CALERA - SUQUILLO - LIMA</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2021 RAS GROUP SAC. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Language switching functionality
+        let currentLanguage = 'es';
+        
+        function switchLanguage(lang) {
+            currentLanguage = lang;
+            
+            // Update all translatable elements
+            document.querySelectorAll('.translatable, .nav-link').forEach(element => {
+                const translation = element.getAttribute(`data-${lang}`);
+                if (translation) {
+                    element.textContent = translation;
+                }
+            });
+            
+            // Update language button styles
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('text-amber-600', 'border-amber-600');
+                btn.classList.add('text-gray-400', 'border-gray-300');
+            });
+            
+            // Highlight active language buttons
+            document.getElementById(`lang-${lang}`).classList.remove('text-gray-400', 'border-gray-300');
+            document.getElementById(`lang-${lang}`).classList.add('text-amber-600', 'border-amber-600');
+            
+            document.getElementById(`mobile-lang-${lang}`).classList.remove('text-gray-400', 'border-gray-300');
+            document.getElementById(`mobile-lang-${lang}`).classList.add('text-amber-600', 'border-amber-600');
+            
+            // Update form demo message
+            const demoMessage = document.querySelector('.text-amber-200');
+            if (demoMessage) {
+                demoMessage.textContent = lang === 'es' 
+                    ? '📋 Formulario de Demostración - Los datos no se envían realmente'
+                    : '📋 Demo Form - Data is not actually sent';
+            }
+            
+            // Update form labels and placeholders
+            updateFormLabels(lang);
+        }
+        
+        function updateFormLabels(lang) {
+            const formLabels = {
+                es: {
+                    name: 'Nombre',
+                    phone: 'Teléfono',
+                    email: 'Email',
+                    projectType: 'Tipo de Proyecto',
+                    description: 'Descripción del Proyecto',
+                    submit: 'Solicitar Cotización Gratuita',
+                    namePlaceholder: 'Tu nombre completo',
+                    phonePlaceholder: 'Tu número de teléfono',
+                    emailPlaceholder: 'tu@email.com',
+                    descriptionPlaceholder: 'Cuéntanos sobre tu proyecto...',
+                    selectProject: 'Selecciona un tipo de proyecto',
+                    residential: 'Construcción Residencial',
+                    commercial: 'Construcción Comercial',
+                    remodeling: 'Remodelación',
+                    electrical: 'Instalaciones Eléctricas',
+                    plumbing: 'Plomería',
+                    finishes: 'Acabados',
+                    dataAnalysis: 'Análisis de Datos',
+                    digitalTransformation: 'Transformación Digital'
+                },
+                en: {
+                    name: 'Name',
+                    phone: 'Phone',
+                    email: 'Email',
+                    projectType: 'Project Type',
+                    description: 'Project Description',
+                    submit: 'Request Free Quote',
+                    namePlaceholder: 'Your full name',
+                    phonePlaceholder: 'Your phone number',
+                    emailPlaceholder: 'your@email.com',
+                    descriptionPlaceholder: 'Tell us about your project...',
+                    selectProject: 'Select a project type',
+                    residential: 'Residential Construction',
+                    commercial: 'Commercial Construction',
+                    remodeling: 'Remodeling',
+                    electrical: 'Electrical Installations',
+                    plumbing: 'Plumbing',
+                    finishes: 'Finishes',
+                    dataAnalysis: 'Data Analysis',
+                    digitalTransformation: 'Digital Transformation'
+                }
+            };
+            
+            const labels = formLabels[lang];
+            const form = document.getElementById('contact-form');
+            
+            // Update form labels
+            const labelElements = form.querySelectorAll('label');
+            labelElements[0].textContent = labels.name;
+            labelElements[1].textContent = labels.phone;
+            labelElements[2].textContent = labels.email;
+            labelElements[3].textContent = labels.projectType;
+            labelElements[4].textContent = labels.description;
+            
+            // Update placeholders
+            const inputs = form.querySelectorAll('input, textarea');
+            inputs[0].placeholder = labels.namePlaceholder;
+            inputs[1].placeholder = labels.phonePlaceholder;
+            inputs[2].placeholder = labels.emailPlaceholder;
+            inputs[3].placeholder = labels.descriptionPlaceholder;
+            
+            // Update select options
+            const select = form.querySelector('select');
+            const options = select.querySelectorAll('option');
+            options[0].textContent = labels.selectProject;
+            options[1].textContent = labels.residential;
+            options[2].textContent = labels.commercial;
+            options[3].textContent = labels.remodeling;
+            options[4].textContent = labels.electrical;
+            options[5].textContent = labels.plumbing;
+            options[6].textContent = labels.finishes;
+            options[7].textContent = labels.dataAnalysis;
+            options[8].textContent = labels.digitalTransformation;
+            
+            // Update submit button
+            const submitBtn = form.querySelector('button[type="submit"]');
+            submitBtn.textContent = labels.submit;
+        }
+        
+        // Add event listeners for language buttons
+        document.getElementById('lang-es').addEventListener('click', () => switchLanguage('es'));
+        document.getElementById('lang-en').addEventListener('click', () => switchLanguage('en'));
+        document.getElementById('mobile-lang-es').addEventListener('click', () => switchLanguage('es'));
+        document.getElementById('mobile-lang-en').addEventListener('click', () => switchLanguage('en'));
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Smooth scrolling for navigation links
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            const navHeight = 64; // Height of fixed navigation
+            const elementPosition = element.offsetTop - navHeight;
+            
+            window.scrollTo({
+                top: elementPosition,
+                behavior: 'smooth'
+            });
+        }
+
+        // Add click handlers to navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const sectionId = this.getAttribute('href').substring(1);
+                scrollToSection(sectionId);
+                
+                // Close mobile menu if open
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Contact form submission
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Create custom modal for demo
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
+            
+            const modalContent = currentLanguage === 'es' ? {
+                title: '¡Mensaje Enviado!',
+                message: 'Gracias por tu interés. Te contactaremos pronto para discutir tu proyecto.',
+                button: 'Cerrar'
+            } : {
+                title: 'Message Sent!',
+                message: 'Thank you for your interest. We will contact you soon to discuss your project.',
+                button: 'Close'
+            };
+            
+            modal.innerHTML = `
+                <div class="bg-white p-8 rounded-xl max-w-md mx-4 text-center">
+                    <div class="text-6xl mb-4">✅</div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">${modalContent.title}</h3>
+                    <p class="text-gray-600 mb-6">${modalContent.message}</p>
+                    <button onclick="this.parentElement.parentElement.remove()" class="bg-amber-600 hover:bg-amber-700 text-white px-6 py-2 rounded-lg">
+                        ${modalContent.button}
+                    </button>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+            
+            // Reset form
+            this.reset();
+        });
+
+        // Add scroll effect to navigation
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.classList.add('bg-white/95', 'backdrop-blur-sm');
+            } else {
+                nav.classList.remove('bg-white/95', 'backdrop-blur-sm');
+            }
+        });
+
+        // Animate elements on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fade-in');
+                }
+            });
+        }, observerOptions);
+
+        // Observe service cards and project cards
+        document.querySelectorAll('.service-card, .bg-white.rounded-xl.shadow-lg').forEach(card => {
+            observer.observe(card);
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'96a26e65b60f56b8',t:'MTc1NDM1NjM5OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
